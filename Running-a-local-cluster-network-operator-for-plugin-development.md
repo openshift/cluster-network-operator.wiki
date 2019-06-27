@@ -57,7 +57,7 @@ The first time you run the installer it will ask a series of questions. When it 
 
 1. First locate your 'oc' binary from the OpenShift origin build. It's in _output/local/bin/linux/amd64/oc 
 2. Install the 'jq' binary: `dnf install jq`
-3. Run `PATH=/path/to/oc:$PATH hack/run-locally.sh -c <cluster temp dir> -i /path/to/openshift-install -n ovn -m docker.io/<docker hub username>/ovn-kubernetes:latest -s "$(cat /tmp/registry.auth)"` and substitute as necessary. Note that we pass the OpenShift CI pull secret in with the `-s` option
+3. Run `PATH=/path/to/oc:$PATH hack/run-locally.sh -c (cluster temp dir) -i /path/to/openshift-install -n ovn -m docker.io/(docker hub username)/ovn-kubernetes:latest -s "$(cat /tmp/registry.auth)"` and substitute as necessary. Note that we pass the OpenShift CI pull secret in with the `-s` option
 4. hack/run-locally.sh runs the openshift-installer for you, so now you get to answer some questions
 5. `SSH Public Key` - this allows you to SSH to the bootstrap node for debugging; pick one.
 6. `Platform` - pick AWS
@@ -65,19 +65,19 @@ The first time you run the installer it will ask a series of questions. When it 
 8. `Base Domain` - pick devcluster.openshift.com
 9. `Cluster Name` - pick something unique like "dcbw-ovntest"
 10. `Pull Secret` - Paste the contents of the OpenShift generic pull secrets file you downloaded earlier. Typing "?" and hitting Enter will also point you to the right place.
-11. Your install-config.yaml.bak.XXXXX file will now be in your <cluster temp dir>. Copy this file somewhere for future use.
+11. Your install-config.yaml.bak.XXXXX file will now be in your (cluster temp dir). Copy this file somewhere for future use.
 
 # Poking around your cluster
-1. You can `tail -f /<cluster temp dir>/.openshift-install.log` to watch progress. After it says "
-2. List pods: `/path/to/oc --config /<cluster temp dir>/auth/kubeconfig get pods --all-namespaces` and look for ovn-kubernetes related pods. You should see them running.
-3. Get logs from ovn-kubernetes: `/path/to/oc --config /<cluster temp dir>/auth/kubeconfig logs -n openshift-ovn-kubernetes <ovn-kubernetes pod name>` and it will yell at you to pick a container. Pick one and repeat the previous command but add `-c <container name>` to the end to get the logs.
-4. You can SSH to the bootstrap node if things don't seem to be coming up after a while. Look in /<cluster temp dir>/terraform.tfstate for the `aws_instance` type with the name "bootstrap". About 20 lines below you'll see "public_ip"; copy that IP and `ssh core@<public IP>`. Then `journalctl -b -f -u bootkube.service` and take a look at the errors.
+1. You can `tail -f /(cluster temp dir)/.openshift-install.log` to watch progress. After it says "
+2. List pods: `/path/to/oc --config /(cluster temp dir)/auth/kubeconfig get pods --all-namespaces` and look for ovn-kubernetes related pods. You should see them running.
+3. Get logs from ovn-kubernetes: `/path/to/oc --config /(cluster temp dir)/auth/kubeconfig logs -n openshift-ovn-kubernetes (ovn-kubernetes pod name)` and it will yell at you to pick a container. Pick one and repeat the previous command but add `-c (container name)` to the end to get the logs.
+4. You can SSH to the bootstrap node if things don't seem to be coming up after a while. Look in /(cluster temp dir)/terraform.tfstate for the `aws_instance` type with the name "bootstrap". About 20 lines below you'll see "public_ip"; copy that IP and `ssh core@(public IP)`. Then `journalctl -b -f -u bootkube.service` and take a look at the errors.
 
 # Destroying your cluster
 1. Ctrl+C hack/run-locally.sh
-2. Run `/path/to/openshift-install --dir <cluster temp dir> destroy cluster`
+2. Run `/path/to/openshift-install --dir (cluster temp dir) destroy cluster`
 3. Wait a long time
 
 # Subsequent cluster starts
 Since you cached the install-config you can save yourself a lot of time. Now all you need to do is:
-1. Run `PATH=/path/to/oc:$PATH hack/run-locally.sh -c <cluster temp dir> -i /path/to/openshift-install -n ovn -m docker.io/<docker hub username>/ovn-kubernetes:latest -f /path/to/install-config.yaml` and substitute as necessary. 
+1. Run `PATH=/path/to/oc:$PATH hack/run-locally.sh -c (cluster temp dir) -i /path/to/openshift-install -n ovn -m docker.io/(docker hub username)/ovn-kubernetes:latest -f /path/to/install-config.yaml` and substitute as necessary. 
