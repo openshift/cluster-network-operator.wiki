@@ -2,16 +2,22 @@
 ## Create an image repository
 You need somewhere to store your custom image that the AWS cluster instance can pull it from. The easiest options are [Docker Hub](https://hub.docker.com/) or [Quay.io](https://quay.io/signin/). Create an account. Now create a repository called "ovn-kubernetes".
 
+## Clone ovn-kubernetes
+1. `git clone git@github.com:ovn-org/ovn-kubernetes.git`
+2. make your changes to the source tree
+3. `cd ovn-kubernetes/go-controller`
+4. `make`
+
 ## Build and push the custom ovn-kubernetes image
 Assuming you are working with the [upstream ovn-kubernetes git repo](https://github.com/ovn-org/ovn-kubernetes) and using Docker Hub, you can build an image from your ovn-kubernetes changes using the following steps:
-1. cd dist/images/
-2. make fedora
-3. docker tag ovn-kube-f:latest docker.io/<docker hub username>/ovn-kubernetes:latest
-4. docker push docker.io/<docker hub username>/ovn-kubernetes:latest
+1. `cd dist/images/`
+2. `make fedora`
+3. `docker tag ovn-kube-f:latest docker.io/(docker hub username)/ovn-kubernetes:latest`
+4. `docker push docker.io/(docker hub username)/ovn-kubernetes:latest`
 
 # Download the OpenShift Installer
 The installer handles cluster creation in AWS.
-1. https://openshift-release.svc.ci.openshift.org/ and find an installer in the "4.2" stream that is shown in green (eg, has passed CI). For example https://openshift-release.svc.ci.openshift.org/releasestream/4.2.0-0.ci/release/4.2.0-0.ci-2019-06-25-135202
+1. Go to [https://openshift-release.svc.ci.openshift.org/](https://openshift-release.svc.ci.openshift.org/) and find an installer in the "4.2" stream that is shown in green (eg, has passed CI). For example [https://openshift-release.svc.ci.openshift.org/releasestream/4.2.0-0.ci/release/4.2.0-0.ci-2019-06-25-135202](https://openshift-release.svc.ci.openshift.org/releasestream/4.2.0-0.ci/release/4.2.0-0.ci-2019-06-25-135202)
 2. Click the "Download the installer" link at the top of the page
 3. Wait a while
 4. Click the link for the "openshift-install-linux" tarball (eg "openshift-install-linux-4.2.0-0.ci-2019-06-25-135202.tar.gz") to download it
@@ -21,12 +27,12 @@ The installer handles cluster creation in AWS.
 Pull Secrets are specific to your user and allow your cluster to download the container images for all the OpenShift components. There are two pull secrets to get: the internal-only OpenShift CI ones (used by some installer bootstrap images) and the general OpenShift Developer secrets. You probably only have to do this once (though the secrets do periodically expire).
 
 ## Get the OpenShift CI pull secret
-1. go to https://api.ci.openshift.org/console/
+1. go to [https://api.ci.openshift.org/console/](https://api.ci.openshift.org/console/)
 2. Click the (?) in the upper right
 3. click on "Command Line Tools" in the menu that drops down
 4. Click the Clipboard icon at the end of the "oc login https://..." box
 5. Paste that command from the clipboard into a terminal and run it
-5. Run "oc registry login --to=/tmp/registry.auth" to dump the pull secret to a file
+5. Run `oc registry login --to=/tmp/registry.auth` to dump the pull secret to a file
 6. `tr -d '\n ' < /tmp/registry.auth > /tmp/registry.auth` (to strip spaces and newlines)
 
 Your CI pull secret is now in /tmp/registry.auth and we'll use its contents later as input to the Cluster Network Operator's hack/run-locally.sh script.
@@ -38,13 +44,13 @@ Your CI pull secret is now in /tmp/registry.auth and we'll use its contents late
 4. Click the "Download Pull Secret" box and save the pull secret somewhere; we'll use this later as input to the openshift-installer
 
 # Clone and build OpenShift
-1. git clone git@github.com:openshift/origin.git
-2. cd origin; make
+1. `git clone git@github.com:openshift/origin.git`
+2. `cd origin; make`
 
 # Clone and build the Cluster Network Operator
-1. git clone git@github.com:openshift/cluster-network-operator.git
-2. cd cluster-network-operator
-3. hack/build-go.sh
+1. `git clone git@github.com:openshift/cluster-network-operator.git`
+2. `cd cluster-network-operator`
+3. `hack/build-go.sh`
 
 # Run hack/run-locally.sh to start a cluster with your custom image
 The first time you run the installer it will ask a series of questions. When it is done there will be an 'install-config.yaml.bak.XXXXXX' file in the cluster temporary directory that you give to hack/run-locally.sh. You can copy this 'install-config.yaml.bak.XXXXX' file and pass it to hack/run-locally.sh to save steps next time.
@@ -69,7 +75,7 @@ The first time you run the installer it will ask a series of questions. When it 
 
 # Destroying your cluster
 1. Ctrl+C hack/run-locally.sh
-2. Run /path/to/openshift-install --dir <cluster temp dir> destroy cluster
+2. Run `/path/to/openshift-install --dir <cluster temp dir> destroy cluster`
 3. Wait a long time
 
 # Subsequent cluster starts
