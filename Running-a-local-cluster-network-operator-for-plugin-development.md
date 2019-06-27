@@ -57,7 +57,7 @@ The first time you run the installer it will ask a series of questions. When it 
 
 1. First locate your 'oc' binary from the OpenShift origin build. It's in _output/local/bin/linux/amd64/oc 
 2. Install the 'jq' binary: `dnf install jq`
-3. Run `PATH=/path/to/oc:$PATH hack/run-locally.sh -c (cluster temp dir) -i /path/to/openshift-install -n ovn -m docker.io/(docker hub username)/ovn-kubernetes:latest -s "$(cat /tmp/registry.auth)"` and substitute as necessary. Note that we pass the OpenShift CI pull secret in with the `-s` option
+3. Run `PATH=/path/to/oc:$PATH hack/run-locally.sh -c (cluster temp dir) -i /path/to/openshift-install -n ovn -m docker.io/(docker hub username)/ovn-kubernetes:latest -s /tmp/registry.auth` and substitute as necessary. Note that we pass the OpenShift CI pull secret in with the `-s` option
 4. hack/run-locally.sh runs the openshift-installer for you, so now you get to answer some questions
 5. `SSH Public Key` - this allows you to SSH to the bootstrap node for debugging; pick one.
 6. `Platform` - pick AWS
