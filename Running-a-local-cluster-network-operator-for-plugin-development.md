@@ -42,7 +42,7 @@ Your CI pull secret is now in `/tmp/ci-pull-secret` and we'll combine it with th
 3. Click the "Installer Provisioned Infrastructure" box
 4. Click the "Download Pull Secret" box and save the pull secret to `/tmp/pull-secret`
 
-# Combine your pull secrets
+## Combine your pull secrets
 Once we've combined the pull secrets you can pass them to the installer when it asks for them.
 1. `jq -nc "$(cat /tmp/pull-secret) * $(cat /tmp/registry.auth)" > /tmp/combined-pull-secrets`
 
