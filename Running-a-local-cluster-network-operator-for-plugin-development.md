@@ -32,16 +32,19 @@ Pull Secrets are specific to your user and allow your cluster to download the co
 3. click on "Command Line Tools" in the menu that drops down
 4. Click the Clipboard icon at the end of the "oc login https://..." box
 5. Paste that command from the clipboard into a terminal and run it
-5. Run `oc registry login --to=/tmp/registry.auth` to dump the pull secret to a file
-6. `tr -d '\n ' < /tmp/registry.auth > /tmp/registry.auth` (to strip spaces and newlines)
+5. Run `oc registry login --to=/tmp/ci-pull-secret` to dump the pull secret to a file
 
-Your CI pull secret is now in /tmp/registry.auth and we'll use its contents later as input to the Cluster Network Operator's hack/run-locally.sh script.
+Your CI pull secret is now in /tmp/ci-pull-secret and we'll combine it with the generic OpenShift pull secrets that we'll feed to the installer.
 
 ## Get the Generic OpenShift pull secrets
 1. go to the [OpenShift portal secrets](https://cloud.openshift.com/clusters/install#pull-secret) page
 2. Click the big "AWS" box
 3. Click the "Installer Provisioned Infrastructure" box
-4. Click the "Download Pull Secret" box and save the pull secret somewhere; we'll use this later as input to the openshift-installer
+4. Click the "Download Pull Secret" box and save the pull secret to /tmp/pull-secret
+
+# Combine your pull secrets
+Once we've combined the pull secrets you can pass them to the installer when it asks for them.
+1. `jq -nc "$(cat /tmp/pull-secret) * $(cat /tmp/registry.auth)" > /tmp/combined-pull-secrets`
 
 # Clone and build OpenShift
 1. `git clone git@github.com:openshift/origin.git`
@@ -56,15 +59,14 @@ Your CI pull secret is now in /tmp/registry.auth and we'll use its contents late
 The first time you run the installer it will ask a series of questions. When it is done there will be an 'install-config.yaml.bak.XXXXXX' file in the cluster temporary directory that you give to hack/run-locally.sh. You can copy this 'install-config.yaml.bak.XXXXX' file and pass it to hack/run-locally.sh to save steps next time.
 
 1. First locate your 'oc' binary from the OpenShift origin build. It's in _output/local/bin/linux/amd64/oc 
-2. Install the 'jq' binary: `dnf install jq`
-3. Run `PATH=/path/to/oc:$PATH hack/run-locally.sh -c (cluster temp dir) -i /path/to/openshift-install -n ovn -m docker.io/(docker hub username)/ovn-kubernetes:latest -s /tmp/registry.auth` and substitute as necessary. Note that we pass the OpenShift CI pull secret in with the `-s` option
+3. Run `PATH=/path/to/oc:$PATH hack/run-locally.sh -c (cluster temp dir) -i /path/to/openshift-install -n ovn -m docker.io/(docker hub username)/ovn-kubernetes:latest` and substitute as necessary.
 4. hack/run-locally.sh runs the openshift-installer for you, so now you get to answer some questions
 5. `SSH Public Key` - this allows you to SSH to the bootstrap node for debugging; pick one.
 6. `Platform` - pick AWS
 7. `Region` - pick something close to you
 8. `Base Domain` - pick devcluster.openshift.com
 9. `Cluster Name` - pick something unique like "dcbw-ovntest"
-10. `Pull Secret` - Paste the contents of the OpenShift generic pull secrets file you downloaded earlier. Typing "?" and hitting Enter will also point you to the right place.
+10. `Pull Secret` - Paste the contents of /tmp/combined-pull-secrets that we created earlier
 11. Your install-config.yaml.bak.XXXXX file will now be in your (cluster temp dir). Copy this file somewhere for future use.
 
 # Poking around your cluster
