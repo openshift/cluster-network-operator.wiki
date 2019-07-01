@@ -34,13 +34,13 @@ Pull Secrets are specific to your user and allow your cluster to download the co
 5. Paste that command from the clipboard into a terminal and run it
 5. Run `oc registry login --to=/tmp/ci-pull-secret` to dump the pull secret to a file
 
-Your CI pull secret is now in /tmp/ci-pull-secret and we'll combine it with the generic OpenShift pull secrets that we'll feed to the installer.
+Your CI pull secret is now in `/tmp/ci-pull-secret` and we'll combine it with the generic OpenShift pull secrets that we'll feed to the installer.
 
 ## Get the Generic OpenShift pull secrets
 1. go to the [OpenShift portal secrets](https://cloud.openshift.com/clusters/install#pull-secret) page
 2. Click the big "AWS" box
 3. Click the "Installer Provisioned Infrastructure" box
-4. Click the "Download Pull Secret" box and save the pull secret to /tmp/pull-secret
+4. Click the "Download Pull Secret" box and save the pull secret to `/tmp/pull-secret`
 
 # Combine your pull secrets
 Once we've combined the pull secrets you can pass them to the installer when it asks for them.
@@ -66,7 +66,7 @@ The first time you run the installer it will ask a series of questions. When it 
 7. `Region` - pick something close to you
 8. `Base Domain` - pick devcluster.openshift.com
 9. `Cluster Name` - pick something unique like "dcbw-ovntest"
-10. `Pull Secret` - Paste the contents of /tmp/combined-pull-secrets that we created earlier
+10. `Pull Secret` - Paste the contents of `/tmp/combined-pull-secrets` that we created earlier
 11. Your install-config.yaml.bak.XXXXX file will now be in your (cluster temp dir). Copy this file somewhere for future use.
 
 # Poking around your cluster
