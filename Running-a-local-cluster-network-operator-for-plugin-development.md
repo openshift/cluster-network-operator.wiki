@@ -55,6 +55,9 @@ Once we've combined the pull secrets you can pass them to the installer when it 
 2. `cd cluster-network-operator`
 3. `hack/build-go.sh`
 
+# Get an AWS account
+https://mojo.redhat.com/docs/DOC-1081313#jive_content_id_Amazon_AWS
+
 # Run hack/run-locally.sh to start a cluster with your custom image
 The first time you run the installer it will ask a series of questions. When it is done there will be an 'install-config.yaml.bak.XXXXXX' file in the cluster temporary directory that you give to hack/run-locally.sh. You can copy this 'install-config.yaml.bak.XXXXX' file and pass it to hack/run-locally.sh to save steps next time.
 
