@@ -44,7 +44,7 @@ Your CI pull secret is now in `/tmp/ci-pull-secret` and we'll combine it with th
 
 ## Combine your pull secrets
 Once we've combined the pull secrets you can pass them to the installer when it asks for them.
-1. `jq -nc "$(cat /tmp/pull-secret) * $(cat /tmp/registry.auth)" > /tmp/combined-pull-secrets`
+1. `jq -nc "$(cat /tmp/pull-secret) * $(cat /tmp/ci-pull-secret)" > /tmp/combined-pull-secrets`
 
 # Clone and build OpenShift
 1. `git clone git@github.com:openshift/origin.git`
