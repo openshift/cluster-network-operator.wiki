@@ -76,7 +76,7 @@ The first time you run the installer it will ask a series of questions. When it 
 1. You can `tail -f /(cluster temp dir)/.openshift-install.log` to watch progress. After it says "
 2. List pods: `/path/to/oc --config /(cluster temp dir)/auth/kubeconfig get pods --all-namespaces` and look for ovn-kubernetes related pods. You should see them running.
 3. Get logs from ovn-kubernetes: `/path/to/oc --config /(cluster temp dir)/auth/kubeconfig logs -n openshift-ovn-kubernetes (ovn-kubernetes pod name)` and it will yell at you to pick a container. Pick one and repeat the previous command but add `-c (container name)` to the end to get the logs.
-4. You can SSH to the bootstrap node if things don't seem to be coming up after a while. Look in /(cluster temp dir)/terraform.tfstate for the `aws_instance` type with the name "bootstrap". About 20 lines below you'll see "public_ip"; copy that IP and `ssh core@(public IP)`. Then `journalctl -b -f -u bootkube.service` and take a look at the errors.
+4. You can SSH to the bootstrap node if things don't seem to be coming up after a while. Look in `/(cluster temp dir)/terraform.tfstate` for the `aws_instance` type with the name "bootstrap". About 20 lines below you'll see "public_ip"; copy that IP and `ssh -i /path/to/openshift-dev.pem core@(public IP)`. You get `openshift-dev.pem` from the [shared secrets](https://github.com/openshift/shared-secrets) repository. Then `journalctl -b -f -u bootkube.service` and take a look at the errors.
 
 # Destroying your cluster
 1. Ctrl+C hack/run-locally.sh
