@@ -1,5 +1,3 @@
-# HOWTO run the e2e test suite locally
-
 Running the OpenShift / Kubernetes e2e test suite against a "local" cluster is easy. All you need to do is:
 
 1) Check out https://github.com/openshift/origin/
