@@ -19,7 +19,11 @@ If your PR has broken networking, then the bootstrap failure will be more subtle
 ### Other flakes
 It's a moving target. Flakes happen. But generally openshift-installer is reliable. You shouldn't dismiss bootstrap failures as a flake unless you're sure.
 
-## CI failures
+## Test failures
+
+The test suite is, as a whole, flakier. However, there is a daily build-cop who's job it is to watch over tests and identify flakes, so they don't tend to last too long.
+
+The challenge here is to differentiate flakes from bugs. The risk is that we `/retest` our way to a merge, even though we've introduced a bug. So, don't just `/retest` - identify the problem!
 
 1. search over previous CI runs to see if the error message is common: [https://search.svc.ci.openshift.org/?search=your+error+message+here&maxAge=336h&context=2&type=junit](https://search.svc.ci.openshift.org/?search=your+error+message+here&maxAge=336h&context=2&type=junit)
 
