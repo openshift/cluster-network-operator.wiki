@@ -52,17 +52,7 @@ The nightly installers are built with the official OCP images and the ci builds 
 5. Extract the tarball somewhere for later, like /tmp
 
 # Get your Pull Secrets
-Pull Secrets are specific to your user and allow your cluster to download the container images for all the OpenShift components. There are two pull secrets to get: the internal-only OpenShift CI ones (used by some installer bootstrap images) and the general OpenShift Developer secrets. You probably only have to do this once (though the secrets do periodically expire).
-
-## Get the OpenShift CI pull secret
-1. go to [https://api.ci.openshift.org/console/](https://api.ci.openshift.org/console/)
-2. Click the (?) in the upper right
-3. click on "Command Line Tools" in the menu that drops down
-4. Click the Clipboard icon at the end of the "oc login https://..." box
-5. Paste that command from the clipboard into a terminal and run it
-5. Run `oc registry login --to=/tmp/ci-pull-secret` to dump the pull secret to a file
-
-Your CI pull secret is now in `/tmp/ci-pull-secret` and we'll combine it with the generic OpenShift pull secrets that we'll feed to the installer.
+Pull Secrets are specific to your user and allow your cluster to download the container images for all the OpenShift components. There are two pull secrets to get: the internal-only OpenShift CI ones (used by some installer bootstrap images) and the general OpenShift Developer secrets. The pull-secrets do change periodically. It's best to make sure you have the latest pull-secrets before attempting to spawn the cluster if it's been a few days since you got your pull-secrets updated.
 
 ## Get the Generic OpenShift pull secrets
 The generic pull secrets are the same for all clusters. The "AWS" choice is a good as any other.
@@ -71,9 +61,19 @@ The generic pull secrets are the same for all clusters. The "AWS" choice is a go
 3. Click the "Installer Provisioned Infrastructure" box
 4. Click the "Download Pull Secret" box and save the pull secret to `/tmp/pull-secret`
 
+## Get the OpenShift CI pull secret
+1. go to [https://api.ci.openshift.org/console/](https://api.ci.openshift.org/console/)
+2. Click the (?) in the upper right
+3. click on "Command Line Tools" in the menu that drops down
+4. Click the Clipboard icon at the end of the "oc login https://..." box
+5. Paste that command from the clipboard into a terminal and run it
+5. Run `oc registry login --to=/tmp/pull-secret` to dump the pull secret to a file
+
+Your CI pull secret is also now in `/tmp/pull-secret` combined with the generic OpenShift pull secrets that we'll feed to the installer.
+
 ## Combine your pull secrets
-Once we've combined the pull secrets you can pass them to the installer when it asks for them.
-1. `jq -nc "$(cat /tmp/pull-secret) * $(cat /tmp/ci-pull-secret)" > /tmp/combined-pull-secrets`
+Once we've combined the pull secret file you can pass them to the installer when it asks for them.
+simply by copying the output of `jq -c < /tmp/pull-secret`
 
 # Clone and build the Cluster Network Operator
 1. `git clone git@github.com:openshift/cluster-network-operator.git`
