@@ -18,6 +18,14 @@ Assuming you are working with the [upstream ovn-kubernetes git repo](https://git
 3. `docker tag ovn-kube-f:latest docker.io/(docker hub username)/ovn-kubernetes:latest`
 4. `docker push docker.io/(docker hub username)/ovn-kubernetes:latest`
 
+## Using Downstream/OpenShift ovn-kubernetes
+1. Create your combined pull secrets as described below
+2. Make your changes to your local openshift/ovn-kubernetes repo
+3. Push your changes to a new PR
+4. Click the 'details' link on the prow/images CI job in your PR
+5. Refresh until the build log appears, and look for the line `Tagged shared images from ocp/4.4:${component}, images will be pullable from registry.svc.ci.openshift.org/XXXXXXX/stable:${component}`
+6. Run `sudo podman pull --authfile /path/to/combined-pull-secrets registry.svc.ci.openshift.org/XXXXXXX/stable:ovn-kubernetes` substituting the right `ci-op-xxxx` namespace from step 5
+
 # Download the OpenShift Installer
 The installer handles cluster creation in AWS, gcp, Azure and more.
 1. Go to [https://openshift-release.svc.ci.openshift.org/](https://openshift-release.svc.ci.openshift.org/) and find an installer in the "4.3" stream that is shown in green (eg, has passed CI). For example [https://openshift-release.svc.ci.openshift.org/releasestream/4.3.0-0.ci/release/4.3.0-0.ci-2019-11-22-122829](https://openshift-release.svc.ci.openshift.org/releasestream/4.3.0-0.ci/release/4.3.0-0.ci-2019-11-22-122829)
