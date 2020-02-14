@@ -67,11 +67,11 @@ The generic pull secrets are the same for all clusters. The "AWS" choice is a go
 3. click on "Command Line Tools" in the menu that drops down
 4. Click the Clipboard icon at the end of the "oc login https://..." box
 5. Paste that command from the clipboard into a terminal and run it
-5. Run `oc registry login --to=/tmp/pull-secret` to dump the pull secret to a file
+5. Run `oc registry login --to=/tmp/pull-secret` to dump the pull secret to the same file as before
 
 Your CI pull secret is also now in `/tmp/pull-secret` combined with the generic OpenShift pull secrets that we'll feed to the installer.
 
-## Combine your pull secrets
+## Using the combined pull secret
 Once we've combined the pull secret file you can pass them to the installer when it asks for them.
 simply by copying the output of `jq -c < /tmp/pull-secret`
 
