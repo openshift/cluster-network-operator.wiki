@@ -13,6 +13,15 @@ KUBE_SSH_USER=core KUBE_SSH_KEY_PATH=~/.ssh/WHATEVER \
     "[Conformance][Area:Networking][Feature:Router] The HAProxy router should expose prometheus metrics for a route [Suite:openshift/conformance/parallel/minimal]"
 ````
 
+### GCP credentials
+
+You might need to extract credentials if you're running on GCP. This should do the trick:
+
+```bash
+oc -n openshift-machine-api get secret gcp-cloud-credentials -o jsonpath='{.data.service_account\.json}' | base64 -d > gcp-key.json
+export GOOGLE_APPLICATION_CREDENTIALS=$(pwdk)/gcp-key.json
+```
+
 ### Running a test suite
 use the `run` subcommand
 ```bash
