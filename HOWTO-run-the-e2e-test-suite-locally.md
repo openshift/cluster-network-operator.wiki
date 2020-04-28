@@ -19,7 +19,7 @@ You might need to extract credentials if you're running on GCP. This should do t
 
 ```bash
 oc -n openshift-machine-api get secret gcp-cloud-credentials -o jsonpath='{.data.service_account\.json}' | base64 -d > gcp-key.json
-export GOOGLE_APPLICATION_CREDENTIALS=$(pwdk)/gcp-key.json
+export GOOGLE_APPLICATION_CREDENTIALS=$(pwd)/gcp-key.json
 ```
 
 ### Running a test suite
