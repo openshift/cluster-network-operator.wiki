@@ -62,13 +62,11 @@ The generic pull secrets are the same for all clusters. The "AWS" choice is a go
 4. Click the "Download Pull Secret" box and save the pull secret to `/tmp/pull-secret`
 
 ## Get the OpenShift CI pull secret
-1. go to [https://api.ci.openshift.org/console/](https://api.ci.openshift.org/console/)
-2. Click the (?) in the upper right
-3. click on "Command Line Tools" in the menu that drops down
-4. Click the Clipboard icon at the end of the "oc login https://..." box
-5. Paste that command from the clipboard into a terminal and run it
+1. go to the [registry.ci server](https://oauth-openshift.apps.ci.l2s4.p1.openshiftapps.com/oauth/authorize?client_id=openshift-browser-client&redirect_uri=https%3A%2F%2Foauth-openshift.apps.ci.l2s4.p1.openshiftapps.com%2Foauth%2Ftoken%2Fdisplay&response_type=code)
+2. login by clicking the "Github" button 
+3. click "Display Token"
+4. copy the `oc login ...` command into a terminal and execute it 
 5. Run `oc registry login --to=/tmp/pull-secret` to dump the pull secret to the same file as before
-
 Your CI pull secret is also now in `/tmp/pull-secret` combined with the generic OpenShift pull secrets that we'll feed to the installer.
 
 ## Using the combined pull secret
