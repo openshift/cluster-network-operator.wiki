@@ -15,4 +15,4 @@ override-cno-control-patch.yaml
 
 `$ oc patch --type=json -p "$(cat override-cno-control-patch.yaml)" clusterversion version`
 
-
+Then you can stop the CNO and modify any deployment/daemonset you want with `oc edit` to use your custom image.
