@@ -13,6 +13,6 @@ override-cno-control-patch.yaml
     unmanaged: true# sets network operator deployment unmanaged from clusterversion
 ```
 
-$ oc patch --type=json -p "$(cat override-cno-control-patch.yaml)" clusterversion version
+`$ oc patch --type=json -p "$(cat override-cno-control-patch.yaml)" clusterversion version`
 
 
