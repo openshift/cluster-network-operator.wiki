@@ -40,7 +40,7 @@ Assuming you are working with the [upstream ovn-kubernetes git repo](https://git
 
 # Download the OpenShift Installer
 The installer handles cluster creation in AWS, gcp, Azure and more.
-1. Go to [https://openshift-release.svc.ci.openshift.org/](https://openshift-release.svc.ci.openshift.org/) and find an installer in the "4.6" stream that is shown in green (eg, has passed CI).
+1. Go to [https://amd64.ocp.releases.ci.openshift.org/](https://amd64.ocp.releases.ci.openshift.org/) and find an installer in the "4.6" stream that is shown in green (eg, has passed CI).
 
 The selected installer includes installer and client images for Linux and Mac. Always grab both an installer and the related client tools. You will frequently need to upgrade the installer and tools so put them in a convenient directory and add the directory to your $PATH (in ~/.baserc).
 
