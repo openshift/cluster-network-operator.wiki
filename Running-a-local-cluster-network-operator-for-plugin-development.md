@@ -115,7 +115,7 @@ AWS cluster:
 You can SSH to the bootstrap node if things don't seem to be coming up after a while. Look in `/(cluster temp dir)/terraform.tfstate` for the `aws_instance` type with the name "bootstrap". About 20 lines below you'll see "public_ip"; copy that IP and `ssh -i /path/to/openshift-dev.pem core@(public IP)`. You get `openshift-dev.pem` from the [shared secrets](https://github.com/openshift/shared-secrets) repository. Then `journalctl -b -f -u bootkube.service` and take a look at the errors.
 
 GCP cluster:
-You can SSH to the bootstrap node if things don't seem to be coming up after a while. Look in `/(cluster temp dir)/terraform.tfstate` for the first `"access_config":` a few lines below is `"nat_ip": "35.221.35.206" which is the public IP address of the bootstrap node. `ssh -i ~/.ssh/\(rsa key)/ core@(public IP)`
+You can SSH to the bootstrap node if things don't seem to be coming up after a while. Look in `/(cluster temp dir)/terraform.tfstate` for the first `"access_config":` a few lines below is `"nat_ip": "35.221.35.206"` which is the public IP address of the bootstrap node. `ssh -i ~/.ssh/\(rsa key)/ core@(public IP)`
 
 On the bootstrap node, `oc get nodes -o wide` shows the internal IP of the nodes. Copy the rsa key you selected in the cluster create into `~/.ssh`
 
