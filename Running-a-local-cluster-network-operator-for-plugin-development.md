@@ -56,9 +56,10 @@ Pull Secrets are specific to your user and allow your cluster to download the co
 
 ## Get the Generic OpenShift pull secrets
 The generic pull secrets are the same for all clusters. The "AWS" choice is a good as any other.
-1. go to the [OpenShift portal secrets](https://cloud.openshift.com/clusters/install#pull-secret) page
-2. Click the big "AWS" box
-3. Click the "Installer Provisioned Infrastructure" box
+1. Go to the [OpenShift Hybrid Cloud Console](https://console.redhat.com/openshift)
+2. Click on [Create Cluster](https://console.redhat.com/openshift/create)
+2. Click on [AWS](https://console.redhat.com/openshift/install/aws)
+3. Click the [Installer Provisioned Infrastructure](https://console.redhat.com/openshift/install/aws/installer-provisioned) box
 4. Click the "Download Pull Secret" box and save the pull secret to `/tmp/pull-secret`
 
 ## Get the OpenShift CI pull secret
